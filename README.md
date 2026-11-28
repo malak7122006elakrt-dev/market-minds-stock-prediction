@@ -21,12 +21,12 @@ Predicting daily stock prices for five major tech companies (AAPL, MSFT, GOOGL, 
 
 | Name | Role |
 |------|------|
-| _Name_ | Data Collection |
-| _Name_ | Spark Preprocessing |
-| _Name_ | Feature Engineering |
-| _Name_ | EDA |
-| _Name_ | Modeling |
-| _Name_ | Dashboard & Integration |
+| Malak Mahmoud | Data Collection |
+| Tasneem Amr | Spark Preprocessing |
+| Sama Mohamed | Feature Engineering |
+| Malak Amr | EDA |
+| Malak Hossam | Modeling |
+| Yara Ragab | Dashboard & Integration |
 
 ---
 
