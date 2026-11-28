@@ -28,6 +28,8 @@ def load_data(path: Path) -> pd.DataFrame:
     df = df.sort_values(["Ticker", "Date"]).reset_index(drop=True)
     # Daily return based on Adj Close (adjusted for splits and dividends)
     df["Daily Return"] = df.groupby("Ticker")["Adj Close"].pct_change()
+    # Dollar volume: value traded in USD (fair comparison across share prices)
+    df["Dollar Volume"] = df["Close"] * df["Volume"]
     return df
 
 
@@ -53,7 +55,13 @@ df = load_data(DATA_PATH)
 st.sidebar.header("Filters")
 
 all_tickers = sorted(df["Ticker"].unique())
-tickers = st.sidebar.multiselect("Stocks", all_tickers, default=all_tickers)
+# Compact stock selector: checkboxes in two columns
+st.sidebar.markdown("**Stocks**")
+ticker_cols = st.sidebar.columns(2)
+tickers = [
+    t for i, t in enumerate(all_tickers)
+    if ticker_cols[i % 2].checkbox(t, value=True, key=f"ticker_{t}")
+]
 
 min_date, max_date = df["Date"].min().date(), df["Date"].max().date()
 date_range = st.sidebar.date_input(
@@ -61,6 +69,16 @@ date_range = st.sidebar.date_input(
 )
 
 price_col = st.sidebar.radio("Price type", ["Adj Close", "Close"], index=0)
+
+st.sidebar.header("Chart options")
+log_scale = st.sidebar.checkbox(
+    "Log scale (price & performance)", value=False,
+    help="Makes growth rates comparable when one stock rises much more than the others.",
+)
+volume_metric = st.sidebar.radio(
+    "Volume measure", ["Dollar Volume", "Shares"], index=0,
+    help="Dollar Volume = Close × Volume. It is fairer for comparing stocks with very different share prices.",
+)
 
 if not tickers:
     st.warning("Select at least one stock.")
@@ -89,12 +107,13 @@ def stock_kpis(g: pd.DataFrame) -> pd.Series:
             "Last Price ($)": last,
             "Period Change (%)": (last / first - 1) * 100,
             "Annual Volatility (%)": g["Daily Return"].std() * np.sqrt(TRADING_DAYS_PER_YEAR) * 100,
-            "Avg Daily Volume (M)": g["Volume"].mean() / 1e6,
+            "Avg Daily Volume (M shares)": g["Volume"].mean() / 1e6,
+            "Avg Dollar Volume ($B)": g["Dollar Volume"].mean() / 1e9,
         }
     )
 
 
-kpis = filtered.groupby("Ticker")[[price_col, "Daily Return", "Volume"]].apply(stock_kpis)
+kpis = filtered.groupby("Ticker")[[price_col, "Daily Return", "Volume", "Dollar Volume"]].apply(stock_kpis)
 
 best = kpis["Period Change (%)"].idxmax()
 c1, c2, c3, c4 = st.columns(4)
@@ -111,7 +130,10 @@ st.dataframe(kpis.round(2), use_container_width=True)
 tab_price, tab_perf, tab_volume = st.tabs(["Price", "Relative Performance", "Volume"])
 
 with tab_price:
-    fig = px.line(filtered, x="Date", y=price_col, color="Ticker", title=f"{price_col} over time")
+    fig = px.line(
+        filtered, x="Date", y=price_col, color="Ticker",
+        title=f"{price_col} over time", log_y=log_scale,
+    )
     st.plotly_chart(fig, use_container_width=True)
 
 with tab_perf:
@@ -119,15 +141,21 @@ with tab_perf:
     filtered["Rebased"] = filtered.groupby("Ticker")[price_col].transform(lambda s: s / s.iloc[0] * 100)
     fig = px.line(
         filtered, x="Date", y="Rebased", color="Ticker",
-        title="Growth of $100 invested at the start of the period",
+        title="Growth of $100 invested at the start of the period", log_y=log_scale,
     )
     st.plotly_chart(fig, use_container_width=True)
+    if not log_scale:
+        st.caption("Tip: turn on **Log scale** in the sidebar to compare growth rates when one stock dominates the chart.")
 
 with tab_volume:
+    vol_col = "Dollar Volume" if volume_metric == "Dollar Volume" else "Volume"
     monthly = (
-        filtered.set_index("Date").groupby("Ticker")["Volume"].resample("ME").sum().reset_index()
+        filtered.set_index("Date").groupby("Ticker")[vol_col].resample("ME").sum().reset_index()
     )
-    fig = px.bar(monthly, x="Date", y="Volume", color="Ticker", title="Monthly trading volume")
+    fig = px.bar(
+        monthly, x="Date", y=vol_col, color="Ticker",
+        title=f"Monthly trading volume ({'USD' if vol_col == 'Dollar Volume' else 'shares'})",
+    )
     st.plotly_chart(fig, use_container_width=True)
 
 # ---------------------------------------------------------------------------
