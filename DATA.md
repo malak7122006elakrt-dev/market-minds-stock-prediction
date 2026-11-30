@@ -23,3 +23,28 @@
 - No missing values and no duplicate (Date, Ticker) rows.
 - All tickers share the same set of trading dates.
 - Stock splits (AMZN & GOOGL 2022, NVDA 2024) are already reflected in prices.
+
+  ## Engineered Features (Stage 3)
+
+File: `data/clean/market_minds_features.csv` — one row per ticker per trading day.
+
+| Column | Description |
+|---|---|
+| `Close_lag_N` | Close price N trading days ago (N = 1, 2, 3, 5) |
+| `Return_1d` | Daily return: Close / previous Close − 1 |
+| `MA_N` | Simple moving average of Close over N days (5, 10, 20, 50) |
+| `Volatility_N` | Rolling std of `Return_1d` over N days (10, 20) |
+| `Volume_MA_N` | Moving average of Volume over N days (10, 20) |
+| `Volume_Ratio` | Volume / `Volume_MA_20` |
+| `RSI_14` | Relative Strength Index (14 days), 0–100 |
+| `BB_Mid`, `BB_Std` | 20-day mean and std of Close |
+| `BB_Upper`, `BB_Lower` | `BB_Mid` ± 2 × `BB_Std` |
+| `BB_Width` | (`BB_Upper` − `BB_Lower`) / `BB_Mid` |
+| `EMA_12`, `EMA_26` | Approximate exponential moving averages of Close |
+| `MACD` | `EMA_12` − `EMA_26` |
+| `MACD_Signal` | 9-day EMA of `MACD` |
+| `MACD_Hist` | `MACD` − `MACD_Signal` |
+| `Day_of_Week` | 1 = Sunday … 7 = Saturday |
+| `Month` | 1–12 |
+| `Target_Close` | Next trading day's Close (regression target) |
+| `Target_Direction` | 1 if next Close > today's Close, else 0 (classification target) |
