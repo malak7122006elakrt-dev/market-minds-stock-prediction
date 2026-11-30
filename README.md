@@ -12,7 +12,7 @@ Predicting daily stock prices for five major tech companies (AAPL, MSFT, GOOGL, 
 |---|-------|-------|--------|
 | 1 | Data Collection | Person 1 | ✅ Done |
 | 2 | Spark Preprocessing | Person 2 | 🔄 In progress |
-| 3 | Feature Engineering (Spark) | Person 3 | ⏳ Not started |
+| 3 | Feature Engineering (Spark) | Person 3 | ✅ Done |
 | 4 | Exploratory Data Analysis | Person 4 | ⏳ Not started |
 | 5 | Baseline Model (Spark MLlib) | Person 5 | ⏳ Not started |
 | 6 | Dashboard & Repo Setup | Person 6 | ✅ Done (Phase 1) |
@@ -98,8 +98,26 @@ The dashboard currently reads the raw data in `data/raw/`. Once the cleaned data
 ---
 
 ## Methodology
+### Stage 3 — Feature Engineering (PySpark)
 
-_To be completed as the project progresses: preprocessing steps, Spark usage, features, models, and evaluation._
+Notebook: `notebooks/03_feature_engineering.ipynb`
+Output: `data/clean/market_minds_features.csv` (8,305 rows × 39 columns)
+
+All features are computed per ticker with `Window.partitionBy("Ticker").orderBy("Date")`, using only past data (no data leakage). Only the targets look forward.
+
+| Group | Features |
+|---|---|
+| Lag prices | `Close_lag_1`, `Close_lag_2`, `Close_lag_3`, `Close_lag_5` |
+| Returns | `Return_1d` |
+| Moving averages | `MA_5`, `MA_10`, `MA_20`, `MA_50` |
+| Volatility | `Volatility_10`, `Volatility_20` (rolling std of returns) |
+| Volume | `Volume_MA_10`, `Volume_MA_20`, `Volume_Ratio` |
+| Technical indicators | `RSI_14`, Bollinger Bands (`BB_Mid`, `BB_Std`, `BB_Upper`, `BB_Lower`, `BB_Width`), `EMA_12`, `EMA_26`, `MACD`, `MACD_Signal`, `MACD_Hist` |
+| Calendar | `Day_of_Week`, `Month` |
+| Targets | `Target_Close` (next-day close), `Target_Direction` (1 = up, 0 = down/flat) |
+
+Notes: RSI uses a simple 14-day average of gains/losses. EMAs are approximated with exponential weights over a fixed window. Rows with nulls (first 49 days of each ticker and the last day) were dropped.
+_Other stages (preprocessing, EDA, modeling) will be documented by their owners._
 
 ## Results
 
