@@ -1,7 +1,7 @@
 ## Dataset
 
 **Source:** Yahoo Finance, collected via the `yfinance` Python library (v0.2.66).
-**Collected on:** 2026-11-27 (snapshot saved as `market_minds_stocks_raw.csv`).
+**Collected on:** 2026-11-29 (snapshot saved as `market_minds_stocks_raw.csv`).
 **Tickers:** AAPL, MSFT, GOOGL, AMZN, NVDA
 **Period:** 2020-01-02 → 2026-10-30 (1,717 trading days per ticker, 8,585 rows total)
 **Usage:** Data is used for educational purposes only, in line with Yahoo Finance terms of use.
