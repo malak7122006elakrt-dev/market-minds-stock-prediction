@@ -24,7 +24,7 @@
 - All tickers share the same set of trading dates.
 - Stock splits (AMZN & GOOGL 2022, NVDA 2024) are already reflected in prices.
 
-  ## Engineered Features (Stage 3)
+## Engineered Features (Stage 3)
 
 File: `data/clean/market_minds_features.csv` — one row per ticker per trading day.
 
