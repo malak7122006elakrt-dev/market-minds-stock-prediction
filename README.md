@@ -101,7 +101,7 @@ The dashboard currently reads the raw data in `data/raw/`. Once the cleaned data
 ### Stage 3 — Feature Engineering (PySpark)
 
 Notebook: `notebooks/03_feature_engineering.ipynb`
-Output: `data/clean/market_minds_features.csv` (8,305 rows × 39 columns)
+Output: `data/clean/market_minds_features.csv` (8,335 rows × 37 columns)
 
 All features are computed per ticker with `Window.partitionBy("Ticker").orderBy("Date")`, using only past data (no data leakage). Only the targets look forward.
 
@@ -116,8 +116,7 @@ All features are computed per ticker with `Window.partitionBy("Ticker").orderBy(
 | Calendar | `Day_of_Week`, `Month` |
 | Targets | `Target_Close` (next-day close), `Target_Direction` (1 = up, 0 = down/flat) |
 
-Notes: RSI uses a simple 14-day average of gains/losses. EMAs are approximated with exponential weights over a fixed window. Rows with nulls (first 49 days of each ticker and the last day) were dropped.
-_Other stages (preprocessing, EDA, modeling) will be documented by their owners._
+Notes: RSI uses a simple 14-day average of gains/losses. EMAs are approximated with exponential weights over a fixed window. Rows with nulls (first 49 days of each ticker and the last day) were dropped. Input: `data/clean/stocks_clean.csv`.
 
 ## Results
 
