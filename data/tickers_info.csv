@@ -1,0 +1,6 @@
+Ticker,Company,Sector,Industry,Exchange
+AAPL,Apple Inc.,Information Technology,"Technology Hardware, Storage & Peripherals",NASDAQ
+MSFT,Microsoft Corporation,Information Technology,Systems Software,NASDAQ
+GOOGL,Alphabet Inc.,Communication Services,Interactive Media & Services,NASDAQ
+AMZN,Amazon.com Inc.,Consumer Discretionary,Broadline Retail,NASDAQ
+NVDA,NVIDIA Corporation,Information Technology,Semiconductors,NASDAQ
