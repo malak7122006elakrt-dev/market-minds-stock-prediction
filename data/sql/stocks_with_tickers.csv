@@ -1,4 +1,4 @@
-Date,Ticker,Company,Sector,Industry,Exchange,Open,High,Low,Close,Adj_Close_Clean,Volume
+Date,Ticker,Company,Sector,Industry,Exchange,Open,High,Low,Close,Adj_Close,Volume
 2020-01-02,AAPL,Apple Inc.,Information Technology,"Technology Hardware, Storage & Peripherals",NASDAQ,74.05999755859375,75.1500015258789,73.79750061035156,75.0875015258789,72.21665954589844,135480400
 2020-01-03,AAPL,Apple Inc.,Information Technology,"Technology Hardware, Storage & Peripherals",NASDAQ,74.2874984741211,75.1449966430664,74.125,74.35749816894531,71.51458740234375,146322800
 2020-01-06,AAPL,Apple Inc.,Information Technology,"Technology Hardware, Storage & Peripherals",NASDAQ,73.44750213623047,74.98999786376953,73.1875,74.94999694824219,72.08444213867188,118387200

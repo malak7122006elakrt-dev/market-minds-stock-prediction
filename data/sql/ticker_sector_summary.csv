@@ -1,6 +1,4 @@
-Ticker,Company,Sector,trading_days,avg_close,avg_adj_close,total_volume
-AAPL,Apple Inc.,Information Technology,1717,182.64,180.22,137579646300
-AMZN,Amazon.com Inc.,Consumer Discretionary,1717,168.8,168.8,106959563400
-GOOGL,Alphabet Inc.,Communication Services,1717,159.33,158.39,57200041200
-MSFT,Microsoft Corporation,Information Technology,1717,336.77,328.64,48575832400
-NVDA,NVIDIA Corporation,Information Technology,1717,75.38,75.2,648328914700
+Sector,num_tickers,total_daily_observations,avg_daily_return_pct,daily_volatility_pct
+Information Technology,3,5148,0.153,2.4513
+Communication Services,1,1716,0.1039,2.0598
+Consumer Discretionary,1,1716,0.0792,2.2428
