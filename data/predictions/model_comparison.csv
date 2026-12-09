@@ -1,0 +1,6 @@
+Model,RMSE,MAE,R2,Directional_Accuracy
+Naive,5.7003,3.89,0.9971,
+Linear Regression,5.7565,3.9434,0.997,49.6507
+Random Forest,5.7041,3.892,0.9971,52.2271
+GBT,5.7401,3.9158,0.9971,50.6114
+Classification (Logistic Regression),,,,51.2227
