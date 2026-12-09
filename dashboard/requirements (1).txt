@@ -1,0 +1,6 @@
+# Dashboard-only dependencies (used by Streamlit Community Cloud).
+# The full project requirements (Spark, Jupyter, yfinance) are in the root requirements.txt.
+streamlit>=1.30
+pandas>=2.2
+numpy>=1.24
+plotly>=5.18
