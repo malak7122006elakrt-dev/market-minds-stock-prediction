@@ -1,0 +1,25 @@
+Feature,Random Forest,GBT
+gap_lag_5,0.0571,0.0812
+Return_1d,0.0567,0.255
+gap_lag_3,0.0556,0.0435
+Volume_Ratio,0.055,0.1094
+macd_hist_n,0.0511,0.0109
+hl_range,0.0495,0.066
+gap_ma_5,0.0463,0.0836
+gap_lag_1,0.0452,0.0
+Volatility_10,0.0447,0.0238
+gap_lag_2,0.0438,0.0604
+Volatility_20,0.0419,0.0054
+oc_return,0.0413,0.0075
+Day_of_Week,0.0413,0.0166
+RSI_14,0.04,0.0213
+macd_signal_n,0.0375,0.0071
+gap_ma_50,0.0371,0.0655
+Month,0.0368,0.0442
+BB_Width,0.0359,0.0372
+gap_ma_10,0.0353,0.0114
+bb_position,0.0329,0.0178
+gap_ema_12,0.0312,0.0052
+macd_n,0.0304,0.0
+gap_ema_26,0.029,0.0225
+gap_ma_20,0.0244,0.0047
